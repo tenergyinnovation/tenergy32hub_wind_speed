@@ -152,7 +152,7 @@ void loop()
 float readWindSpeed()
 {
     modbus.begin(WIND_SPEED_SENSOR_ID, rs485);
-    uint8_t result = modbus.readHoldingRegisters(0x0001, 1);
+    uint8_t result = modbus.readHoldingRegisters(0x0000, 1);
     float windSpeed = modbus.getResponseBuffer(0) / 10.0; // ตัวอย่าง: ค่าที่อ่านได้เป็น 0.1 m/s
 
     String statusLine;
